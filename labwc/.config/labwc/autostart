@@ -3,5 +3,12 @@ swaybg -i /usr/share/backgrounds/default.png -m fill &
 waybar --log-level off &
 mako > /dev/null 2>&1 &
 swayidle -w &
+blueman-applet &
+nm-applet &
+ssh-agent -t 1h > "$XDG_RUNTIME_DIR/ssh-agent.env"
+source "$XDG_RUNTIME_DIR/ssh-agent.env" >/dev/null
+gpg-agent --daemon
+keepassxc --minimized &
 foot --server &
+nextcloud --background &
 ./automount.sh &
