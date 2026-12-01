@@ -66,6 +66,8 @@ window > box {
   color: #cc6666;
 }
 
+#wlr-taskbar,
+#ext-workspaces,
 #taskbar,
 #idle_inhibitor,
 #wireplumber,
@@ -88,10 +90,6 @@ window > box {
 #mode {
   font-weight: bolder;
   color: #f0c674;
-}
-
-#mpd.stopped {
-  color: rgba(255, 255, 255, 0.3);
 }
 
 #idle_inhibitor.deactivated {
@@ -128,4 +126,8 @@ window > box {
 
 #tray > .needs-attention {
   -gtk-icon-effect: highlight;
+}
+
+#custom-power {
+  margin: 0px 5px 0px 10px;
 }
