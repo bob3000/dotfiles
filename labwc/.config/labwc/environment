@@ -13,3 +13,6 @@ _JAVA_AWT_WM_NONREPARENTING=1
 # Keyboard
 XKB_DEFAULT_LAYOUT=gb,de
 XKB_DEFAULT_OPTIONS=caps:escape,grp:alt_shift_toggle
+
+# SSH
+SSH_AUTH_SOCK=/run/user/1000/ssh-agent.socket

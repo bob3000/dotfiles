@@ -5,7 +5,8 @@ mako > /dev/null 2>&1 &
 swayidle -w &
 blueman-applet &
 nm-applet &
-ssh-agent -t 1h > "$XDG_RUNTIME_DIR/ssh-agent.env"
+rm -f "$XDG_RUNTIME_DIR/ssh-agent.socket"
+ssh-agent -t 1h -a "$XDG_RUNTIME_DIR/ssh-agent.socket" > "$XDG_RUNTIME_DIR/ssh-agent.env"
 source "$XDG_RUNTIME_DIR/ssh-agent.env" >/dev/null
 gpg-agent --daemon
 keepassxc --minimized &
