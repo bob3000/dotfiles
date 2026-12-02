@@ -3,6 +3,7 @@ swaybg -i /usr/share/backgrounds/default.png -m fill &
 waybar --log-level off &
 mako > /dev/null 2>&1 &
 swayidle -w &
+/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1 &
 blueman-applet &
 nm-applet &
 rm -f "$XDG_RUNTIME_DIR/ssh-agent.socket"
@@ -11,5 +12,5 @@ source "$XDG_RUNTIME_DIR/ssh-agent.env" >/dev/null
 gpg-agent --daemon
 keepassxc --minimized &
 foot --server &
+pcmanfm --daemon-mode &
 nextcloud --background &
-./automount.sh &
