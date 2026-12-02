@@ -24,6 +24,15 @@
     <keybind key="W-d">
       <action name="Execute" command="wofi --show drun" />
     </keybind>
+    <keybind key="W-f">
+      <action name="Execute" command="pcmanfm" />
+    </keybind>
+    <keybind key="W-k">
+      <action name="Execute" command="kitty" />
+    </keybind>
+    <keybind key="W-w">
+      <action name="Execute" command="librewolf" />
+    </keybind>
     <keybind key="W-q"><action name="Close" /></keybind>
     <keybind key="A-Tab"><action name="NextWindow" workspace="all" /></keybind>
     <keybind key="A-S-Tab"><action name="PreviousWindow" workspace="all" /></keybind>
