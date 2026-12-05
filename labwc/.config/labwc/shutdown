@@ -1,1 +1,2 @@
 openrc -U default
+pkill -u "$USER" -x ssh-agent

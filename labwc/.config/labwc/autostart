@@ -8,9 +8,8 @@ kanshi &
 blueman-applet 2>&1 >/dev/null &
 nm-applet --indicator 2>&1 >/dev/null &
 
-rm -f "$XDG_RUNTIME_DIR/ssh-agent.socket"
-ssh-agent -t 1h -a "$XDG_RUNTIME_DIR/ssh-agent.socket" > "$XDG_RUNTIME_DIR/ssh-agent.env"
-source "$XDG_RUNTIME_DIR/ssh-agent.env" >/dev/null
+rm -f "$XDG_RUNTIME_DIR/ssh-agent.socket"; ssh-agent -a "$SSH_AUTH_SOCK" >/dev/null
+dbus-update-activation-environment SSH_AUTH_SOCK
 
 gpg-agent --daemon
 foot --server &
