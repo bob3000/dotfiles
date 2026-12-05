@@ -4,6 +4,7 @@
     <device category="touchpad">
       <tap>no</tap>
       <naturalScroll>yes</naturalScroll>
+      <clickMethod>clickfinger</clickMethod>
     </device>
   </libinput>
   <core>

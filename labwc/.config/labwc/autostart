@@ -1,12 +1,12 @@
 openrc -U wayland
 swaybg -i /usr/share/backgrounds/default.png -m fill &
 waybar --log-level off &
-mako > /dev/null 2>&1 &
+mako 2>&1 >/dev/null &
 swayidle -w &
 kanshi &
 /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1 &
-blueman-applet 2>&1 &
-nm-applet --indicator 2>&1 &
+blueman-applet 2>&1 >/dev/null &
+nm-applet --indicator 2>&1 >/dev/null &
 
 rm -f "$XDG_RUNTIME_DIR/ssh-agent.socket"
 ssh-agent -t 1h -a "$XDG_RUNTIME_DIR/ssh-agent.socket" > "$XDG_RUNTIME_DIR/ssh-agent.env"
