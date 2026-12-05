@@ -354,11 +354,15 @@ require('lualine').setup({
     globalstatus = vim.o.laststatus == 3,
     always_show_tabline = true,
     disabled_filetypes = {
+      statusline = {
+        'ministarter',
+      },
       winbar = {
         'dap-view',
         'dap-disassembly',
         'dap-repl',
         'dap-view-term',
+        'ministarter',
       },
     },
   },
