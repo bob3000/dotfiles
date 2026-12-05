@@ -3,6 +3,7 @@ swaybg -i /usr/share/backgrounds/default.png -m fill &
 waybar --log-level off &
 mako > /dev/null 2>&1 &
 swayidle -w &
+kanshi &
 /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1 &
 blueman-applet 2>&1 &
 nm-applet --indicator 2>&1 &

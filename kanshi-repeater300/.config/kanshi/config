@@ -1,0 +1,8 @@
+profile undocked {
+    output eDP-1 enable position 0,0
+}
+
+profile docked {
+    output DP-3 position 0,0
+    output eDP-1 position 760,1440
+}
