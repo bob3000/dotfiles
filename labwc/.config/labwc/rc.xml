@@ -1,5 +1,11 @@
 <?xml version="1.0" ?>
 <labwc_config>
+  <libinput>
+    <device category="touchpad">
+      <tap>no</tap>
+      <naturalScroll>yes</naturalScroll>
+    </device>
+  </libinput>
   <core>
     <gap>5</gap>
     <decoration>server</decoration>
