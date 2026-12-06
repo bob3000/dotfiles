@@ -1,5 +1,8 @@
 <?xml version="1.0" ?>
 <labwc_config>
+  <theme>
+    <name>catppuccin</name>
+  </theme>
   <libinput>
     <device category="touchpad">
       <tap>no</tap>
