@@ -41,10 +41,10 @@
       <action name="Execute" command="librewolf" />
     </keybind>
     <keybind key="W-q"><action name="Close" /></keybind>
-    <keybind key="A-Tab"><action name="NextWindow" workspace="all" /></keybind>
-    <keybind key="A-S-Tab"><action name="PreviousWindow" workspace="all" /></keybind>
-    <keybind key="A-`"><action name="NextWindow" workspace="all" identifier="current" /></keybind>
-    <keybind key="A-S-`"><action name="PreviousWindow" workspace="all" identifier="current" /></keybind>
+    <keybind key="W-Tab"><action name="NextWindow" workspace="all" /></keybind>
+    <keybind key="W-S-Tab"><action name="PreviousWindow" workspace="all" /></keybind>
+    <keybind key="W-`"><action name="NextWindow" workspace="all" identifier="current" /></keybind>
+    <keybind key="W-S-`"><action name="PreviousWindow" workspace="all" identifier="current" /></keybind>
     <keybind key="W-Up"><action name="ToggleMaximize" /></keybind>
     <keybind key="W-Down"><action name="ToggleFullscreen" /></keybind>
     <keybind key="W-Left"><action name="ToggleSnapToEdge" direction="left" /></keybind>
@@ -57,5 +57,9 @@
     <keybind key="W-S-2"><action name="SendToDesktop" to="2" /></keybind>
     <keybind key="W-S-3"><action name="SendToDesktop" to="3" /></keybind>
     <keybind key="W-S-4"><action name="SendToDesktop" to="4" /></keybind>
+    <keybind key="W-S-Up"><action name="MoveToOutput" direction="up" /></keybind>
+    <keybind key="W-S-Down"><action name="MoveToOutput" direction="down" /></keybind>
+    <keybind key="W-S-Left"><action name="MoveToOutput" direction="left" /></keybind>
+    <keybind key="W-S-Right"><action name="MoveToOutput" direction="right" /></keybind>
   </keyboard>
 </labwc_config>
