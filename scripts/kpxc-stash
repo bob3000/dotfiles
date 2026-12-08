@@ -1,0 +1,33 @@
+#!/bin/sh
+# apk add keyutils su-exec
+# /etc/pam.d/greetd 
+##%PAM-1.0
+
+#auth include base-auth
+#auth optional pam_exec.so expose_authtok quiet /usr/local/bin/kpxc-stash
+#account include base-account
+#password include base-password
+#session optional pam_keyinit.so force revoke
+#session include base-session
+
+set -eu
+export PATH=/bin:/sbin:/usr/sbin:/usr/bin
+
+KEY_NAME=kpxc
+KEY_TTL=60
+
+[ "$PAM_TYPE" = auth ] || exit 0
+[ -n "$PAM_USER" ] || exit 0
+
+stash_as_user='
+  keyctl link @u @s || exit 1
+  id=$(keyctl padd user "$1" @u) || exit 1
+  keyctl timeout "$id" "$2"
+'
+
+su-exec "$PAM_USER" keyctl session - \
+  sh -c "$stash_as_user" sh "$KEY_NAME" "$KEY_TTL" \
+  >/dev/null 2>&1 \
+  || logger -p auth.warning "pkxc-stash: failed for $PAM_USER"
+
+exit 0
