@@ -107,6 +107,7 @@ function toggle_theme
     end
     if [ "$OSTYPE" = Linux ]
         gsettings set org.gnome.desktop.interface color-scheme "prefer-$appearance"
+        which foot >/dev/null && pkill ([ "$appearance" = "dark" ] && echo '-USR1' || echo '-USR2') foot
     end
 end
 
