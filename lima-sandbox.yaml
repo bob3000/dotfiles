@@ -1,0 +1,73 @@
+### after provisioning do
+# limactl create --name=sandbox --mount-none ./sandbox.yaml
+# limactl start sandbox
+# limactl shell --workdir / sandbox claude    # log in, then /exit
+#
+### daily workflow
+# cd ~/code/myproject
+# limactl shell --sync . sandbox claude
+
+base: template:default
+cpus: 4
+memory: 8GiB
+disk: 50GiB
+mounts: []
+ssh:
+  forwardAgent: false
+
+provision:
+- mode: system
+  script: |
+    #!/bin/bash
+    set -eux -o pipefail
+    LIMA_UID="{{.UID}}"
+    echo 'Acquire::ForceIPv4 "true";' > /etc/apt/apt.conf.d/99force-ipv4
+    sed -i 's|http://security.ubuntu.com|http://archive.ubuntu.com|' /etc/apt/sources.list.d/*.sources
+
+    if ! command -v claude >/dev/null; then
+      apt-get update
+      apt-get install -y git rsync nftables bubblewrap socat
+      snap install node --classic
+      npm install -g @anthropic-ai/claude-code @anthropic-ai/sandbox-runtime
+    fi
+
+    # Block new outbound connections from the Lima user to LAN, host, metadata.
+    # "established" keeps inbound SSH (limactl shell / rsync) working.
+    nft -f - <<EOF
+    table inet agentfw
+    delete table inet agentfw
+    table inet agentfw {
+      chain out {
+        type filter hook output priority 0; policy accept;
+        ct state established,related accept
+        meta skuid $LIMA_UID ip daddr { 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 169.254.0.0/16, 100.64.0.0/10 } reject
+        meta skuid $LIMA_UID ip6 daddr { fc00::/7, fe80::/10 } reject
+      }
+    }
+    EOF
+
+    # tuning to make the claude sandbox work
+    echo 'kernel.apparmor_restrict_unprivileged_userns = 0' > /etc/sysctl.d/60-userns.conf
+    sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+    ln -sf /etc/apparmor.d/bwrap-userns-restrict /etc/apparmor.d/disable/
+    apparmor_parser -R /etc/apparmor.d/bwrap-userns-restrict 2>/dev/null || true
+
+    mkdir -p /etc/claude-code
+    cat > /etc/claude-code/managed-settings.json <<'EOF'
+    {
+      "sandbox": {
+        "enabled": true,
+        "failIfUnavailable": true,
+        "allowUnsandboxedCommands": false,
+        "filesystem": { "allowWrite": ["~/.cache/uv"] },
+        "network": { "allowedDomains": ["pypi.org", "files.pythonhosted.org"] }
+      },
+      "env": { "DISABLE_AUTOUPDATER": "1" }
+    }
+    EOF
+
+- mode: user
+  script: |
+    #!/bin/bash
+    set -eux -o pipefail
+    command -v uv >/dev/null || curl -LsSf https://astral.sh/uv/install.sh | sh
