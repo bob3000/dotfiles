@@ -88,3 +88,9 @@ vim.keymap.set('', 'dm*', ':delmarks!<CR>', { desc = 'Delete all marks' })
 -- diagnostics
 vim.keymap.set('n', '<leader>xX', vim.diagnostic.setqflist, { desc = 'Diagnostics to quickfix' })
 vim.keymap.set('n', '<leader>xx', vim.diagnostic.setloclist, { desc = 'Diagnostics to loclist' })
+
+-- toggle
+vim.keymap.set('n', '<leader>uc', function()
+  vim.g.minicompletion_disable = not vim.g.minicompletion_disable
+  vim.notify('compltion ' .. (vim.g.minicompletion_disable and 'disabled' or 'enabled'))
+end, { desc = 'Toggle completion' })
